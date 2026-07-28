@@ -1,0 +1,46 @@
+name: Browser desde IP de GitHub
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  browse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install chromium --with-deps
+
+      - name: Mostrar IP pública del runner
+        run: npm run ip
+
+      - name: Abrir navegador (headless) desde esta IP
+        run: npm run browse -- https://api.ipify.org?format=json
+
+      - name: Tests Playwright
+        run: npm test
+
+      - name: Subir screenshot y reporte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-output
+          path: |
+            output/
+            playwright-report/
+          if-no-files-found: ignore

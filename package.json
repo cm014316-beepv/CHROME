@@ -1,0 +1,16 @@
+{
+  "name": "nv-browser-codespace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Abrir navegador desde terminal de GitHub Codespaces con IP propia",
+  "scripts": {
+    "ip": "node scripts/show-ip.mjs",
+    "browse": "node scripts/open-browser.mjs",
+    "browse:headed": "node scripts/open-browser.mjs --headed",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "NV Browser Codespace",
+  "image": "mcr.microsoft.com/playwright:v1.57.0-jammy",
+  "forwardPorts": [6080, 9323],
+  "portsAttributes": {
+    "6080": {
+      "label": "Desktop / noVNC (navegador visual)",
+      "onAutoForward": "notify"
+    },
+    "9323": {
+      "label": "Playwright Report",
+      "onAutoForward": "silent"
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "webPort": "6080",
+      "vncPort": "5901"
+    }
+  },
+  "postCreateCommand": "npm install",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-playwright.playwright"]
+    }
+  }
+}
